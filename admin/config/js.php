@@ -1,15 +1,10 @@
-<?php
-// JS file:
-
-?>
-
 <!-- jQuery -->
 <script   src="https://code.jquery.com/jquery-3.1.1.slim.min.js"   integrity="sha256-/SIrNqv8h6QGKDuNoLGA4iret+kyesCkHGzVUUV0shc="   crossorigin="anonymous"></script>
 <!-- jQuery UI-->
-<script   src="http://code.jquery.com/ui/1.12.1/jquery-ui.min.js"   integrity="sha256-VazP97ZCwtekAsvgPBSUwPFKdrwD3unUfSGVYrahUqU="   crossorigin="anonymous"></script>
+<script   src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"   integrity="sha256-VazP97ZCwtekAsvgPBSUwPFKdrwD3unUfSGVYrahUqU="   crossorigin="anonymous"></script>
 
 <!-- TinyMCE -->
-<script src="//cdn.tinymce.com/4/tinymce.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@4.9.11/tinymce.min.js"></script>
 <script>
 
 tinymce.init({
@@ -29,8 +24,8 @@ tinymce.init({
     { title: 'Test template 2', content: 'Test 2' }
   ],
   content_css: [
-    '//fonts.googleapis.com/css?family=Lato:300,300i,400,400i',
-    '//www.tinymce.com/css/codepen.min.css'
+    'https://fonts.googleapis.com/css?family=Lato:300,300i,400,400i',
+    'https://www.tiny.cloud/css/codepen.min.css'
   ]
 });
 
