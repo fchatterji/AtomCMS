@@ -1,17 +1,19 @@
 <?php
 
-function nav_main($connection, $page_id) {
-    $query = "SELECT * FROM pages";
-    $result = mysqli_query($connection, $query);
+declare(strict_types=1);
 
-    while($nav = mysqli_fetch_assoc($result)) { ?>
+/**
+ * Main navigation links, one <li> per page, with the current page marked active.
+ */
+function nav_main(PDO $db, string $current_slug): string
+{
+    $html = '';
 
-        <li <?php if($page_id == $nav['slug']) { echo'class="active"'; } ?>><a href="?page=<?php echo $nav['slug']; ?>"><?php echo $nav['label']; ?></a></li>
+    foreach (data_list_pages($db) as $nav) {
+        $active = $current_slug === (string) $nav['slug'] ? ' class="active"' : '';
+        $html .= '<li' . $active . '><a href="?page=' . e(rawurlencode((string) $nav['slug'])) . '">'
+            . e($nav['label']) . '</a></li>' . "\n";
+    }
 
-
-    <?php }
-
+    return $html;
 }
-
-
-?>

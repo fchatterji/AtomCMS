@@ -1,12 +1,11 @@
 <?php
 
-# Start session
+// Start session
 session_start();
 
-# Delete all session variables
+// Delete all session variables
 session_destroy();
 
-# Redirect to login.php
-header('location: login.php');
-
-?>
+// Redirect to login.php
+header('Location: login.php');
+exit;

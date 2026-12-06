@@ -4,20 +4,31 @@
 session_start();
 
 # Database connection
-include('../config/connection.php');
+require __DIR__ . '/../config/connection.php';
+require __DIR__ . '/../functions/helpers.php';
+require __DIR__ . '/../functions/data.php';
 
-if($_POST) {
+$error = null;
 
-    $query = "SELECT * FROM users WHERE email = '$_POST[email]' AND password = SHA1('$_POST[password]') ";
-    $result = mysqli_query($connection, $query);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $num = mysqli_num_rows($result);
+    $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+    $user = csrf_is_valid($_SESSION, $_POST['csrf_token'] ?? null) ? data_get_user_by_email($connection, $email) : null;
 
-    if($num == 1) {
+    if ($user !== null && auth_verify_password($password, (string) $user['password'])) {
 
-        $_SESSION['email'] = $_POST['email'];
-        header('location: index.php');
+        if (password_needs_rehash((string) $user['password'], PASSWORD_DEFAULT)) {
+            data_update_user_password($connection, (int) $user['id'], password_hash($password, PASSWORD_DEFAULT));
+        }
+
+        session_regenerate_id(true);
+        $_SESSION['email'] = $user['email'];
+        header('Location: index.php');
+        exit;
     }
+
+    $error = 'Invalid email or password.';
 }
 
 ?>
@@ -28,15 +39,12 @@ if($_POST) {
     <title>Admin login</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-    <?php include('config/css.php'); ?>
-    <?php include('config/js.php'); ?>
+    <?php include __DIR__ . '/config/css.php'; ?>
+    <?php include __DIR__ . '/config/js.php'; ?>
 
 </head>
 
 <body>
-
-    <!-- Main navigation-->
-    <?php //include(DEFAULT_TEMPLATE_PATH.'/navigation.php'); ?>
 
     <div class="container">
 
@@ -56,6 +64,10 @@ if($_POST) {
 
               <div class="panel-body">
 
+                <?php if ($error !== null) { ?>
+                <div class="alert alert-danger"><?php echo e($error); ?></div>
+                <?php } ?>
+
                 <form action="login.php" method="post">
 
                   <div class="form-group">
@@ -68,13 +80,7 @@ if($_POST) {
                     <input type="password" class="form-control" name="password" id="password" placeholder="Password">
                   </div>
 
-                  <!--
-                  <div class="checkbox">
-                    <label>
-                      <input type="checkbox"> Check me out
-                    </label>
-                  </div>
-                  -->
+                  <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token($_SESSION)); ?>">
 
                   <button type="submit" class="btn btn-default">Submit</button>
 
@@ -83,20 +89,9 @@ if($_POST) {
               </div>
             </div>
 
-
-
           </div>
 
         </div>
-
-
-
-        <!-- Footer -->
-        <?php //include(DEFAULT_TEMPLATE_PATH.'/footer.php'); ?>
-
-        <!-- Debug button and console -->
-        <?php //if ($debug_status=='active') { include('widgets/debug_console.php'); } ?>
-
 
     </div>
 

@@ -1,35 +1,25 @@
 <?php
-// Setup file:
 
-# Database connection
-include('config/connection.php');
+require_once __DIR__ . '/connection.php';
+require_once __DIR__ . '/../functions/helpers.php';
+require_once __DIR__ . '/../functions/data.php';
+require_once __DIR__ . '/../functions/template.php';
 
-# Constants
-DEFINE('DEFAULT_TEMPLATE_PATH', 'template');
+define('DEFAULT_TEMPLATE_PATH', __DIR__ . '/../template');
 
-# Functions
-include('functions/data.php');
-include('functions/template.php');
-
-# Site setup
 $debug_status = data_get_settings_value($connection, 'debug_status');
 
 $site_title = 'AtomCMS 2.0';
-$page_title = 'Home';
 
-if(isset($_GET['page'])) {
+$slug = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'home';
 
-    $slug = $_GET['page'];
+$page = data_get_page_by_slug($connection, $slug);
 
-} else {
-
-    $slug = 'home'; //Home Page
-
+if ($page === null) {
+    http_response_code(404);
+    $page = [
+        'title' => 'Page not found',
+        'header' => 'Page not found',
+        'body_formatted' => '<p>The page you are looking for does not exist.</p>',
+    ];
 }
-
-# Page Setup
-$page = data_get_page($connection, $slug);
-
-
-
-?>

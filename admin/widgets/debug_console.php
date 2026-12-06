@@ -1,22 +1,12 @@
 <div id="console-debug">
 
-    <?php
-        $all_vars = get_defined_vars();
-    ?>
-
     <h1>Get array</h1>
-    <pre>
-        <?php print_r($_GET); ?>
-    </pre>
+    <pre><?php echo e(print_r($_GET, true)); ?></pre>
 
     <h1>Post array</h1>
-    <pre>
-        <?php print_r($_POST); ?>
-    </pre>
+    <pre><?php echo e(print_r($_POST, true)); ?></pre>
 
-    <h1>Page arrray</h1>
-    <pre>
-        <?php print_r($page); ?>
-    </pre>
+    <h1>Page array</h1>
+    <pre><?php echo e(print_r($page, true)); ?></pre>
 
 </div>

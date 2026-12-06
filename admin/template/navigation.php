@@ -22,12 +22,12 @@
 
       <ul class="nav navbar-nav navbar-right">
         <li>
-          <?php if ($debug_status=='active') { ?>
+          <?php if ($debug_status === 'active') { ?>
           <button id="btn-debug" class="btn btn-default navbar-btn"><i class="fa fa-bug" aria-hidden="true"></i>Debug</button>
           <?php } ?>
         </li>
         <li class="dropdown">
-          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><?php echo $user['full_name']; ?> <span class="caret"></span></a>
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><?php echo e($user['full_name']); ?> <span class="caret"></span></a>
           <ul class="dropdown-menu">
             <li><a href="logout.php">Log out</a></li>
 

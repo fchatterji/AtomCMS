@@ -14,15 +14,12 @@
     <!-- Collect the nav links, forms, and other content for toggling -->
     <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
       <ul class="nav navbar-nav">
-        <?php nav_main($connection, $slug)?>
+        <?php echo nav_main($connection, $slug); ?>
 
-        <?php if ($debug_status=='active') { ?>
+        <?php if ($debug_status === 'active') { ?>
         <button id="btn-debug" class="btn btn-default"><i class="fa fa-bug" aria-hidden="true"></i>Debug</button>
         <?php } ?>
       </ul>
-
-
-
     </div><!-- /.navbar-collapse -->
   </div><!-- /.container-fluid -->
 </nav>

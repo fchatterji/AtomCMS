@@ -1,46 +1,32 @@
 <?php
-// Setup file:
 
-# Database connection
-# TODO add another connection file in admin
-include('config/connection.php');
+require_once __DIR__ . '/../../config/connection.php';
+require_once __DIR__ . '/../../functions/helpers.php';
+require_once __DIR__ . '/../../functions/data.php';
 
-# Constants
-DEFINE('DEFAULT_TEMPLATE_PATH', 'template');
+define('DEFAULT_TEMPLATE_PATH', __DIR__ . '/../template');
 
-# Functions
-include('functions/data.php');
-include('functions/template.php');
+// User setup: the session may point at a user that no longer exists
+$user = data_get_user_by_email($connection, (string) $_SESSION['email']);
+if ($user === null) {
+    session_destroy();
+    header('Location: login.php');
+    exit;
+}
 
-#Queries
-include('query.php');
+// Save the page editor form
+require __DIR__ . '/query.php';
 
-# Site setup
+// Site setup
 $debug_status = data_get_settings_value($connection, 'debug_status');
 
 $site_title = 'AtomCMS 2.0';
-$page_title = 'Home';
 
-if(isset($_GET['page'])) {
+$page = data_get_page_by_id($connection, (int) ($_GET['page'] ?? 1));
 
-    $page_id = $_GET['page'];
-
-} else {
-
-    $page_id = 1; //Home Page
-
+// Page opened in the editor
+$opened_page = null;
+$opened_page_id = (int) ($_GET['id'] ?? 0);
+if ($opened_page_id > 0) {
+    $opened_page = data_get_page_by_id($connection, $opened_page_id);
 }
-
-# Page Setup
-$page = data_get_page($connection, $page_id);
-
-
-if (isset($_GET['id'])) {
-    $opened_page = data_get_page($connection, $_GET['id']);
-}
-
-
-# User setup
-$user = data_get_user_data($connection, $_SESSION['email'])
-
-?>
