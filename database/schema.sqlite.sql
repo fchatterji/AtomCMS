@@ -1,0 +1,28 @@
+-- AtomCMS schema for SQLite. Loaded by bin/init-db.php (drops existing tables).
+
+DROP TABLE IF EXISTS pages;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS settings;
+
+CREATE TABLE settings (
+    id VARCHAR(64) NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name VARCHAR(100) NOT NULL DEFAULT '',
+    last_name VARCHAR(100) NOT NULL DEFAULT '',
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE pages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL DEFAULT 0,
+    slug VARCHAR(255) NOT NULL UNIQUE,
+    label VARCHAR(255) NOT NULL DEFAULT '',
+    title VARCHAR(255) NOT NULL DEFAULT '',
+    header VARCHAR(255) NOT NULL DEFAULT '',
+    body TEXT NOT NULL
+);
