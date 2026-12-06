@@ -34,26 +34,26 @@ if(!isset($_SESSION['email'])) {
               <a href="index.php" class="list-group-item">
                 <h4 class="list-group-item-heading"><i class="fa fa-plus"></i>New page</h4>
               </a>
-  
+
               <?php
                 $query = "SELECT * FROM pages ORDER BY title ASC";
                 $result = mysqli_query($connection, $query);
 
-                while($row = mysqli_fetch_assoc($result)) { 
+                while($row = mysqli_fetch_assoc($result)) {
 
                   $extract = strip_tags(substr($row['body'], 0, 140));
                   ?>
 
-                  <a 
-                    href="index.php?id=<?php echo $row['id']; ?>" 
+                  <a
+                    href="index.php?id=<?php echo $row['id']; ?>"
                     class="list-group-item
                     <?php
                       if (isset($opened_page)) {
-                        if ($row['id'] == $opened_page['id']) { echo 'active'; }   
+                        if ($row['id'] == $opened_page['id']) { echo 'active'; }
                       }
-                    ?> 
+                    ?>
                     "
-                    
+
                   >
                     <h4 class="list-group-item-heading"><?php echo $row['title']; ?></h4>
                       <p class="list-group-item-text"><?php echo $extract ?></p>
@@ -65,21 +65,21 @@ if(!isset($_SESSION['email'])) {
 
 
         <div class="col-md-9">
-          
+
           <?php  if (isset($message)) { echo $message; } ?>
-          
+
 
 
           <form action="index.php?id=<?php if (isset($opened_page)) { echo $opened_page['id']; } ?>" method="post">
 
             <div class="form-group">
               <label for="title">Title:</label>
-              <input 
-                type="text" 
-                class="form-control" 
-                name="title" 
-                id="title" 
-                placeholder="Title" 
+              <input
+                type="text"
+                class="form-control"
+                name="title"
+                id="title"
+                placeholder="Title"
                 value="<?php if (isset($opened_page)) { echo $opened_page['title']; } ?>">
             </div>
 
@@ -88,29 +88,29 @@ if(!isset($_SESSION['email'])) {
               <label for="user">user:</label>
               <select class="form-control" name="user_id" id="user">
                 <option value="0">No user</option>
-                <?php 
+                <?php
                   $query = "SELECT * FROM users ORDER BY first_name ASC";
                   $result = mysqli_query($connection, $query);
 
-                  while($user_list = mysqli_fetch_assoc($result)) { 
+                  while($user_list = mysqli_fetch_assoc($result)) {
 
                     $user_data = data_get_user_data($connection, $user_list['email']);
                     ?>
 
-                    <option 
-                      value="<?php echo $user_data['id']?>" 
-                      <?php 
+                    <option
+                      value="<?php echo $user_data['id']?>"
+                      <?php
                         if (isset($opened_page)) {
-                          if ($user_data['id'] == $opened_page['user_id']) { echo 'selected'; }   
+                          if ($user_data['id'] == $opened_page['user_id']) { echo 'selected'; }
                         } else {
-                          if ($user_data['id'] == $user['id']) { echo 'selected'; }   
+                          if ($user_data['id'] == $user['id']) { echo 'selected'; }
                         }
                       ?>
                     >
-                        <?php echo $user_data['full_name'] ?>        
+                        <?php echo $user_data['full_name'] ?>
                     </option>
                   <?php } ?>
-              
+
               </select>
 
             </div>
@@ -118,12 +118,12 @@ if(!isset($_SESSION['email'])) {
 
             <div class="form-group">
               <label for="slug">Slug:</label>
-              <input 
-                type="text" 
-                class="form-control" 
-                name="slug" 
-                id="slug" 
-                placeholder="Slug" 
+              <input
+                type="text"
+                class="form-control"
+                name="slug"
+                id="slug"
+                placeholder="Slug"
                 value="<?php if (isset($opened_page)) { echo $opened_page['slug']; } ?>"
               >
             </div>
@@ -131,12 +131,12 @@ if(!isset($_SESSION['email'])) {
 
             <div class="form-group">
               <label for="label">Label:</label>
-              <input 
-                type="text" 
-                class="form-control" 
-                name="label" 
-                id="label" 
-                placeholder="Label" 
+              <input
+                type="text"
+                class="form-control"
+                name="label"
+                id="label"
+                placeholder="Label"
                 value="<?php if (isset($opened_page)) { echo $opened_page['label']; } ?>"
               >
             </div>
@@ -144,12 +144,12 @@ if(!isset($_SESSION['email'])) {
 
             <div class="form-group">
               <label for="header">Header:</label>
-              <input 
-                type="text" 
-                class="form-control" 
-                name="header" 
-                id="header" 
-                placeholder="Header" 
+              <input
+                type="text"
+                class="form-control"
+                name="header"
+                id="header"
+                placeholder="Header"
                 value="<?php if (isset($opened_page)) { echo $opened_page['header']; } ?>"
               >
             </div>
@@ -157,26 +157,26 @@ if(!isset($_SESSION['email'])) {
 
             <div class="form-group">
               <label for="body">Body:</label>
-              <textarea 
-                class="form-control tinymce_textarea" 
-                name="body" 
-                id="body" 
-                placeholder="Body" 
+              <textarea
+                class="form-control tinymce_textarea"
+                name="body"
+                id="body"
+                placeholder="Body"
                 rows="8"
               >
                 <?php if (isset($opened_page)) { echo $opened_page['body']; } ?>
               </textarea>
             </div>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               class="btn btn-default">
                 Submit
             </button>
 
-            <input 
-              type="hidden" 
-              name="id" 
+            <input
+              type="hidden"
+              name="id"
               value="<?php if (isset($opened_page)) { echo $opened_page['id']; } ?>"
             >
 

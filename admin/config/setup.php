@@ -1,4 +1,4 @@
-<?php 
+<?php
 // Setup file:
 
 # Database connection
@@ -22,21 +22,21 @@ $site_title = 'AtomCMS 2.0';
 $page_title = 'Home';
 
 if(isset($_GET['page'])) {
-	
-	$page_id = $_GET['page'];
-	
+
+    $page_id = $_GET['page'];
+
 } else {
-	
-	$page_id = 1; //Home Page
-	
+
+    $page_id = 1; //Home Page
+
 }
 
 # Page Setup
 $page = data_get_page($connection, $page_id);
 
- 
+
 if (isset($_GET['id'])) {
-	$opened_page = data_get_page($connection, $_GET['id']);
+    $opened_page = data_get_page($connection, $_GET['id']);
 }
 
 

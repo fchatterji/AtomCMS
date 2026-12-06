@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
@@ -11,15 +11,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   if($_POST['id'] != '') {
     $action = 'updated';
-    $query = "UPDATE pages 
+    $query = "UPDATE pages
               SET title = '$title', slug= '$slug', user_id= '$user_id', label= '$label', header= '$header', body= '$body'
               WHERE id='$_GET[id]'
               ";
   } else {
     $action = 'added';
-    $query = "INSERT INTO pages (title, slug, user_id, label, header, body) 
+    $query = "INSERT INTO pages (title, slug, user_id, label, header, body)
               VALUES ('$title', '$slug', '$user_id', '$label', '$header', '$body')
-              ";        
+              ";
   }
 
 

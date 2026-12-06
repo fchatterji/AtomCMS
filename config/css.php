@@ -1,4 +1,4 @@
-<?php 
+<?php
 // CSS file:
 
 ?>
@@ -12,35 +12,35 @@
 <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-T8Gy5hrqNKT+hzMclPo118YTQO6cYprQmhrYwIiQ/3axmI1hQomh7Ud2hPOy8SP1" crossorigin="anonymous">
 
 <style>
-	
-				/* Sticky footer styles
-	-------------------------------------------------- */
-	html {
-	  position: relative;
-	  min-height: 100%;
-	}
-	body {
-	  /* Margin bottom by footer height */
-	  margin-bottom: 60px;
-	}
-	.footer {
-	  position: absolute;
-	  bottom: 0;
-	  width: 100%;
-	  /* Set the fixed height of the footer here */
-	  height: 60px;
-	  background-color: #f5f5f5;
-	}
-	
-	#console-debug {
-		position: absolute;
-		top: 5%;
-		right: 0px;
-		width: 50%;
-		height: 80%;
-		overflow-y: scroll;
-		background-color: #FFFFFF;
-		border: 1px solid black;
-	}
+
+                /* Sticky footer styles
+    -------------------------------------------------- */
+    html {
+      position: relative;
+      min-height: 100%;
+    }
+    body {
+      /* Margin bottom by footer height */
+      margin-bottom: 60px;
+    }
+    .footer {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      /* Set the fixed height of the footer here */
+      height: 60px;
+      background-color: #f5f5f5;
+    }
+
+    #console-debug {
+        position: absolute;
+        top: 5%;
+        right: 0px;
+        width: 50%;
+        height: 80%;
+        overflow-y: scroll;
+        background-color: #FFFFFF;
+        border: 1px solid black;
+    }
 
 </style>

@@ -1,4 +1,4 @@
-<?php 
+<?php
 // Setup file:
 
 # Database connection
@@ -18,13 +18,13 @@ $site_title = 'AtomCMS 2.0';
 $page_title = 'Home';
 
 if(isset($_GET['page'])) {
-	
-	$slug = $_GET['page'];
-	
+
+    $slug = $_GET['page'];
+
 } else {
-	
-	$slug = 'home'; //Home Page
-	
+
+    $slug = 'home'; //Home Page
+
 }
 
 # Page Setup

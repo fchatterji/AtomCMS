@@ -1,4 +1,4 @@
-<?php 
+<?php
 // JS file:
 
 ?>
@@ -6,7 +6,7 @@
 <!-- jQuery -->
 <script   src="https://code.jquery.com/jquery-3.1.1.slim.min.js"   integrity="sha256-/SIrNqv8h6QGKDuNoLGA4iret+kyesCkHGzVUUV0shc="   crossorigin="anonymous"></script>
 <!-- jQuery UI-->
-<script   src="http://code.jquery.com/ui/1.12.1/jquery-ui.min.js"   integrity="sha256-VazP97ZCwtekAsvgPBSUwPFKdrwD3unUfSGVYrahUqU="   crossorigin="anonymous"></script>	
+<script   src="http://code.jquery.com/ui/1.12.1/jquery-ui.min.js"   integrity="sha256-VazP97ZCwtekAsvgPBSUwPFKdrwD3unUfSGVYrahUqU="   crossorigin="anonymous"></script>
 
 <!-- TinyMCE -->
 <script src="//cdn.tinymce.com/4/tinymce.min.js"></script>
@@ -41,15 +41,15 @@ tinymce.init({
 
 
 <script>
-	
-	$(document).ready(function() {
-		
-		$("#console-debug").hide();
-		
-		$("#btn-debug").click(function() {
-			$("#console-debug").toggle();
-		});
-		
-	});
-	
+
+    $(document).ready(function() {
+
+        $("#console-debug").hide();
+
+        $("#btn-debug").click(function() {
+            $("#console-debug").toggle();
+        });
+
+    });
+
 </script>
