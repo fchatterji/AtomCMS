@@ -25,9 +25,6 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Print generated composer.lock (temporary, until the lock is committed)
-        run: base64 -w 76 composer.lock | sed "s/^/LOCK_B64:/"
-
       - name: PHP syntax check
         run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
 
