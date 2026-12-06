@@ -32,4 +32,4 @@ Stack: plain PHP 8.3+ (no framework, no runtime Composer packages), PDO with SQL
 - POST forms need a `csrf_token` hidden field and a `csrf_is_valid()` check.
 - Keep the look (Bootstrap 3 markup, CDN assets) and the purpose; no framework rewrite.
 - Never commit `.env`, database files or credentials. DB settings come from env vars only.
-- Public repo. Commit on `master` (the default branch) and push.
+- Public repo. Commit on `main` (the default branch) and push.
