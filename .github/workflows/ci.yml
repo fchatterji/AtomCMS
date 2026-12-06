@@ -10,7 +10,7 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -26,7 +26,7 @@ jobs:
         run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: Print generated composer.lock (temporary, until the lock is committed)
-        run: echo "LOCK_B64:$(base64 -w0 composer.lock)"
+        run: base64 -w 76 composer.lock | sed "s/^/LOCK_B64:/"
 
       - name: PHP syntax check
         run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
@@ -55,7 +55,7 @@ jobs:
           --health-timeout=5s
           --health-retries=20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:

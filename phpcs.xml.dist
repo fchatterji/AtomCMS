@@ -17,4 +17,9 @@
     <file>admin/logout.php</file>
 
     <rule ref="PSR12"/>
+
+    <!-- The bootstrap files define DEFAULT_TEMPLATE_PATH next to their setup logic, as in the original. -->
+    <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
+        <exclude-pattern>config/setup\.php$</exclude-pattern>
+    </rule>
 </ruleset>
