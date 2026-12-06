@@ -1,0 +1,30 @@
+{
+    "name": "fchatterji/atomcms",
+    "description": "Small PHP content management system: a public site of database pages and an admin dashboard to edit them.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-pdo": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0",
+        "squizlabs/php_codesniffer": "^3.13"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AtomCms\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "phpcs",
+        "lint:fix": "phpcbf",
+        "test": "phpunit"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    }
+}
